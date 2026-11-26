@@ -21,7 +21,7 @@
 
   --radius: 14px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --container: 1100px;
+  --container: 1160px;
   --gutter: clamp(16px, 4vw, 32px);
   --nav-h: 56px;
 
@@ -227,26 +227,39 @@ strong { font-weight: 600; color: var(--text); }
    Hero
    ========================================================================== */
 .hero {
-  min-height: min(80svh, 700px);
+  min-height: min(78svh, 680px);
   display: flex;
   align-items: center;
 }
-.hero__inner { padding-block: clamp(80px, 13vh, 128px) clamp(64px, 10vh, 104px); }
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(32px, 6vw, 88px);
+  padding-block: clamp(64px, 10vh, 112px);
+}
 
 .hero h1 {
-  max-width: 21ch;
-  font-size: clamp(2.2rem, 1.25rem + 3.3vw, 3.6rem);
-  font-weight: 600;
-  line-height: 1.06;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.6rem, 1.4rem + 4vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
 }
-.hero h1 .dim { color: rgba(255, 255, 255, 0.5); }
 
 .hero__sub {
-  max-width: 58ch;
-  margin-top: 24px;
-  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
-  color: rgba(255, 255, 255, 0.7);
+  max-width: 50ch;
+  margin-top: 20px;
+  font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.hero__photo {
+  width: clamp(220px, 24vw, 320px);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 20px;
 }
 .hero__sub a {
   color: #fff;
@@ -324,17 +337,20 @@ strong { font-weight: 600; color: var(--text); }
 .stage { box-shadow: inset 0 0 0 1px var(--line); }
 :root[data-theme="dark"] .stage { box-shadow: none; }
 
-/* The mockups have generous white margins; zoom so the device fills the card
-   (1.3 keeps the whole MacBook in frame). Phones are full-height: no zoom. */
+/* The mockups have generous white margins. The MacBook spans x 22.7-77.1%,
+   y 15.9-79.3% of the frame, so zoom 1.5 around (50%, 43%) makes it fill the
+   card edge to edge with the whole laptop still in view. Phones are already
+   full-height: no zoom. */
 .stage .demo {
-  --z: 1.3;
+  --z: 1.5;
   width: 100%;
   height: 100%;
   object-fit: cover;
   transform: scale(var(--z));
+  transform-origin: 50% 43%;
   transition: transform 500ms var(--ease);
 }
-.stage .demo--phone { --z: 1; }
+.stage .demo--phone { --z: 1; transform-origin: 50% 50%; }
 
 .stage__tag {
   position: absolute;
@@ -465,8 +481,7 @@ strong { font-weight: 600; color: var(--text); }
    Projects
    ========================================================================== */
 .grid { display: grid; gap: 16px; }
-.grid--featured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 16px; }
+.grid--projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .project {
   display: flex;
@@ -518,6 +533,20 @@ strong { font-weight: 600; color: var(--text); }
   margin-top: auto;
   padding-top: 6px;
 }
+
+/* Full-width card for the phone demo: taller stage so the phone is big */
+.project--wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 8px;
+}
+.project--wide .stage { aspect-ratio: 4 / 3; }
+.project--wide .project__body {
+  justify-content: center;
+  padding: 20px clamp(12px, 3vw, 32px);
+}
+.project--wide .project__foot { margin-top: 10px; }
 
 .links {
   position: relative;
@@ -724,27 +753,12 @@ strong { font-weight: 600; color: var(--text); }
 /* ==========================================================================
    About
    ========================================================================== */
-.about__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-  gap: clamp(28px, 5vw, 72px);
-  align-items: center;
-  padding-block: clamp(56px, 9vw, 100px);
-}
+.about__inner { padding-block: clamp(56px, 8vw, 96px); }
 .about__text > p {
   max-width: 54ch;
   margin-top: 16px;
   font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   color: rgba(255, 255, 255, 0.75);
-}
-.about__photo {
-  width: 100%;
-  height: auto;
-  max-width: 300px;
-  justify-self: end;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  border-radius: 14px;
 }
 
 /* ==========================================================================
@@ -846,7 +860,6 @@ strong { font-weight: 600; color: var(--text); }
    Responsive
    ========================================================================== */
 @media (max-width: 1000px) {
-  .grid--three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .research__grid { grid-template-columns: 1fr; }
   .research__media { position: static; order: -1; }
   .stats { grid-template-columns: repeat(2, 1fr); }
@@ -866,16 +879,15 @@ strong { font-weight: 600; color: var(--text); }
 @media (max-width: 760px) {
   .panel { margin: 8px; border-radius: 20px; }
   .hero { min-height: auto; }
-  .hero__inner { padding-block: 64px 48px; }
-  .grid--featured,
-  .grid--three { grid-template-columns: 1fr; }
+  .hero__inner { grid-template-columns: 1fr; gap: 28px; padding-block: 40px 48px; }
+  .hero__photo { order: -1; width: 136px; border-radius: 16px; }
+  .grid--projects,
+  .project--wide { grid-template-columns: 1fr; }
   .project__foot { flex-direction: column; align-items: flex-start; }
   .row,
   .list--plain .row { grid-template-columns: 1fr; gap: 4px; }
   .row__tags { white-space: normal; }
   .xp { grid-template-columns: 1fr; row-gap: 6px; }
-  .about__inner { grid-template-columns: 1fr; }
-  .about__photo { justify-self: start; max-width: 220px; order: -1; }
 }
 
 @media (max-width: 420px) {

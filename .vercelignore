@@ -1,0 +1,14 @@
+# Local editor config
+.vscode
+
+# Original assets no longer referenced by the site (optimized copies live in media/)
+*.mov
+Me.jpg
+github.png
+linkedin.png
+React_Native.png
+clerk.png
+convex.png
+gemini_api.jpg
+scikit_learn.png
+flask.png

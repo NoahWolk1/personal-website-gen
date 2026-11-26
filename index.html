@@ -3,194 +3,434 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Noah | Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=ABeeZee:ital@0;1&family=Abril+Fatface&display=swap"
-      rel="stylesheet"
+    <title>Noah Wolk</title>
+    <meta
+      name="description"
+      content="Noah Wolk, CS + Math at WashU. Camera-trap AI research at the Sanz Lab (DTRC), robot learning with WashU Robotics, planet hunting with TESS, and full-stack apps."
     />
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta property="og:title" content="Noah Wolk" />
+    <meta
+      property="og:description"
+      content="I build software that sees: chimpanzees in camera traps, chess pieces under a robot arm, planets in starlight."
+    />
+    <meta property="og:image" content="./media/research.jpg" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0b0b'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system,system-ui,Helvetica,Arial,sans-serif' font-weight='700' font-size='34' fill='%23fff'%3EN%3C/text%3E%3C/svg%3E"
+    />
+    <script>
+      (function () {
+        document.documentElement.classList.add("js");
+        try {
+          var t = localStorage.getItem("theme");
+          if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <header class="hero">
-      <h1>Hi, I&apos;m Noah</h1>
-      <nav class="socials" aria-label="Social links">
-        <a
-          href="https://github.com/NoahWolk1"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub"
-        >
-          <img class="social-icon" src="./github.png" alt="" />
-        </a>
-        <a
-          href="https://www.linkedin.com/in/noah-wolk-a49716323/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="LinkedIn"
-        >
-          <img class="social-icon" src="./linkedin.png" alt="" />
-        </a>
-      </nav>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="nav" id="top">
+      <div class="nav__inner">
+        <a class="wordmark" href="#top" aria-label="Noah Wolk, back to top">Noah Wolk</a>
+        <nav class="nav__links" aria-label="Sections">
+          <a href="#research">Research</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#activities">Activities</a>
+          <a href="#about">About</a>
+        </nav>
+        <div class="nav__actions">
+          <a class="icon-btn" href="https://github.com/NoahWolk1" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          </a>
+          <a class="icon-btn" href="https://www.linkedin.com/in/noah-wolk-a49716323/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          </a>
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light or dark theme">
+            <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.8v2.4M12 19.8v2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M1.8 12h2.4M19.8 12h2.4M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1Z"/></svg>
+          </button>
+          <button class="menu-btn" type="button" data-cmdk-open aria-label="Open menu">Menu</button>
+        </div>
+      </div>
     </header>
 
-    <main class="page">
-      <section class="panel" aria-labelledby="projects-title">
-        <h2 id="projects-title">Some of my projects</h2>
-        <div class="cards three-col">
-          <a
-            class="card project-card project-link"
-            href="https://anygraphfrontend2.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open AnyGraph"
-          >
-            <video
-              class="project-video"
-              src="./anygraph_upload_demo.mov"
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="metadata"
-            ></video>
-            <span class="project-title">AnyGraph</span>
-          </a>
-          <a
-            class="card project-card project-link"
-            href="https://urgency-frontend.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open Triage project"
-          >
-            <video
-              class="project-video"
-              src="./anygraph_demo.mov"
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="metadata"
-            ></video>
-            <span class="project-title">UrgencyFlow</span>
-          </a>
-          <article class="card project-card">
-            <video
-              class="project-video"
-              src="./chef_upload_demo.mov"
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="metadata"
-            ></video>
-            <span class="project-title">Heaven&apos;s Kitchen</span>
+    <main id="main">
+      <!-- HERO -->
+      <section class="panel hero" aria-labelledby="hero-title">
+        <div class="wrap hero__inner">
+          <h1 id="hero-title">
+            Hi, I&rsquo;m Noah.
+            <span class="dim">I build software that sees: chimpanzees in camera traps, chess pieces under a robot arm, planets in starlight.</span>
+          </h1>
+          <p class="hero__sub">
+            CS + Math at WashU. Researcher at the <a href="#research">Sanz Lab</a>, President of
+            <a href="#activities">WashU AI Club</a>, and Software Lead on WashU Robotics. Previously at
+            <a href="#experience">Narb</a> and <a href="#experience">Finz</a>.
+          </p>
+          <div class="btns">
+            <a class="btn btn--primary" href="#research">View research</a>
+            <a class="btn" href="https://github.com/NoahWolk1" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/noah-wolk-a49716323/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESEARCH -->
+      <section id="research" class="section" aria-labelledby="research-title">
+        <div class="wrap">
+          <header class="section__head" data-reveal>
+            <h2 id="research-title">Research</h2>
+            <p>Teaching machines to read the forest.</p>
+          </header>
+
+          <article class="research card" data-reveal>
+            <div class="research__meta">
+              <span>Crickette Sanz Lab &times; WashU Digital Transformation Research Corps (DTRC)</span>
+              <span class="tnum">2026 to Present</span>
+            </div>
+
+            <div class="research__grid">
+              <div class="research__text">
+                <h3>Animal Indicators</h3>
+                <p class="lead">
+                  An end-to-end pipeline that turns raw infrared camera-trap video from the Congo Basin into the lab&rsquo;s
+                  expert-coding format: which species, how many, how far from the camera, and what they&rsquo;re doing.
+                </p>
+                <ol class="pipeline" aria-label="Pipeline stages">
+                  <li>Detect</li><li>Track</li><li>Species</li><li>Distance</li><li>Pose</li><li>Behavior</li>
+                </ol>
+                <ul class="bullets">
+                  <li>Built a skeleton-based <strong>behavior classifier</strong> (ST-GCN on DeepLabCut pose, fused with box motion), trained on 108K expert-coded behavior bins.</li>
+                  <li>Built a chimpanzee <strong>tool-use detector</strong>: an R(2+1)D video model that spots termite fishing, at 0.94 clip ROC-AUC on held-out camera sites.</li>
+                  <li>Replaced Depth Anything 3 with a station-calibrated <strong>distance model</strong> (0.95&nbsp;m vs ~1.5&nbsp;m median error) and added a camera-reaction detector (0.85 AUC).</li>
+                  <li>Wrote the <strong>FastAPI backend</strong> connecting the team&rsquo;s React dashboard to the GPU pipeline, and ported it to WashU&rsquo;s RIS cluster (SLURM) and Apple silicon (3.4× faster detection).</li>
+                </ul>
+              </div>
+
+              <figure class="research__media">
+                <div class="stage">
+                  <video class="demo" src="./media/research.mp4" poster="./media/research.jpg" muted loop playsinline preload="none" width="1920" height="1080" aria-hidden="true"></video>
+                </div>
+                <figcaption>
+                  Pipeline output on the lab&rsquo;s public showcase clips: species, distance, pose and camera reaction on a
+                  duiker, then the tool-use model flagging termite fishing.
+                </figcaption>
+              </figure>
+            </div>
+
+            <dl class="stats">
+              <div><dt>Expert-coded behavior bins</dt><dd>108K</dd></div>
+              <div><dt>Tool-use clip ROC-AUC</dt><dd>0.94</dd></div>
+              <div><dt>Median distance error</dt><dd>0.95 m</dd></div>
+              <div><dt>Merged pull requests</dt><dd>18</dd></div>
+            </dl>
+
+            <ul class="tags" aria-label="Tech used">
+              <li>PyTorch</li><li>MegaDetector</li><li>DeepLabCut</li><li>ST-GCN</li><li>R(2+1)D</li><li>FastAPI</li><li>React</li><li>SLURM</li>
+            </ul>
           </article>
         </div>
       </section>
 
-      <section class="panel" aria-labelledby="internships-title">
-        <h2 id="internships-title">Internships</h2>
-        <div class="cards one-col">
-          <article class="card internship-card">
-            <div class="card-head">
-              <h3 class="brand">Narb</h3>
-              <img class="logo-dot" src="./narb.jpeg" alt="Narb logo" />
-            </div>
-            <p>
-              Built the frontend and backend of mobile applications in a
-              collaborative team environment. Built a scalable LLM pipeline.
-            </p>
-            <div class="tech-carousel" aria-label="Narb tech stack">
-              <div class="tech-track">
-                <div class="tech-pill">
-                  <img class="tech-icon" src="./React_Native.png" alt="" />
-                  <span>React Native</span>
-                </div>
-                <div class="tech-pill">
-                  <img class="tech-icon" src="./clerk.png" alt="" />
-                  <span>Clerk</span>
-                </div>
-                <div class="tech-pill">
-                  <img class="tech-icon" src="./convex.png" alt="" />
-                  <span>Convex</span>
-                </div>
-                <div class="tech-pill">
-                  <img class="tech-icon" src="./gemini_api.jpg" alt="" />
-                  <span>Gemini API</span>
-                </div>
-                <div class="tech-pill" aria-hidden="true">
-                  <img class="tech-icon" src="./React_Native.png" alt="" />
-                  <span>React Native</span>
-                </div>
-                <div class="tech-pill" aria-hidden="true">
-                  <img class="tech-icon" src="./clerk.png" alt="" />
-                  <span>Clerk</span>
-                </div>
-                <div class="tech-pill" aria-hidden="true">
-                  <img class="tech-icon" src="./convex.png" alt="" />
-                  <span>Convex</span>
-                </div>
-                <div class="tech-pill" aria-hidden="true">
-                  <img class="tech-icon" src="./gemini_api.jpg" alt="" />
-                  <span>Gemini API</span>
-                </div>
-              </div>
-            </div>
-          </article>
+      <!-- PROJECTS -->
+      <section id="projects" class="section" aria-labelledby="projects-title">
+        <div class="wrap">
+          <header class="section__head" data-reveal>
+            <h2 id="projects-title">Projects</h2>
+            <p>Things I&rsquo;ve built, from hackathons to robots.</p>
+          </header>
 
-          <article class="card internship-card">
-            <div class="card-head">
-              <h3 class="brand">Finz</h3>
-              <img class="logo-dot" src="./finz.jpeg" alt="Finz logo" />
-            </div>
-            <p>
-              Developed and implemented a credit card fraud detection model.
-              Used LLMs to classify Plaid transaction data into categories,
-              predicting business cash flow.
-            </p>
-            <div class="tech-carousel" aria-label="Finz tech stack">
-              <div class="tech-track">
-                <div class="tech-pill">
-                  <img class="tech-icon" src="./scikit_learn.png" alt="" />
-                  <span>scikit-learn</span>
+          <div class="grid grid--featured">
+            <article class="project card" data-reveal>
+              <a class="stage" href="https://coordinate-agents.vercel.app" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                <video class="demo" src="./media/coordinate.mp4" poster="./media/coordinate.jpg" muted loop playsinline preload="none" width="1920" height="1080"></video>
+              </a>
+              <div class="project__body">
+                <div class="project__title">
+                  <h3><a href="https://coordinate-agents.vercel.app" target="_blank" rel="noopener noreferrer">Coordinate</a></h3>
+                  <span class="meta">Cal Hacks 13.0 &middot; 2026</span>
                 </div>
-                <div class="tech-pill">
-                  <img class="tech-icon" src="./flask.png" alt="" />
-                  <span>Flask</span>
-                </div>
-                <div class="tech-pill">
-                  <img class="tech-icon" src="./gemini_api.jpg" alt="" />
-                  <span>Gemini API</span>
-                </div>
-                <div class="tech-pill" aria-hidden="true">
-                  <img class="tech-icon" src="./scikit_learn.png" alt="" />
-                  <span>scikit-learn</span>
-                </div>
-                <div class="tech-pill" aria-hidden="true">
-                  <img class="tech-icon" src="./flask.png" alt="" />
-                  <span>Flask</span>
-                </div>
-                <div class="tech-pill" aria-hidden="true">
-                  <img class="tech-icon" src="./gemini_api.jpg" alt="" />
-                  <span>Gemini API</span>
+                <p>
+                  Draw a region on a map, or a cone on the night sky, and a swarm of Claude agents pulls live data into a cited
+                  answer. I grew its Space mode into an automated TESS planet search: 761K light-curve sectors swept and 1,143
+                  signals auto-vetted for $0.52, leading to two planet candidates and a sole-author AAS Research Note (submitted).
+                </p>
+                <div class="project__foot">
+                  <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Claude</li><li>deck.gl</li><li>TESS</li></ul>
+                  <span class="links">
+                    <a href="https://coordinate-agents.vercel.app" target="_blank" rel="noopener noreferrer">Live</a>
+                    <a href="https://github.com/NoahWolk1/CalHacks13" target="_blank" rel="noopener noreferrer">Code</a>
+                  </span>
                 </div>
               </div>
-            </div>
-          </article>
+            </article>
+
+            <article class="project card" data-reveal>
+              <a class="stage" href="https://github.com/washu-robotics-nimble/trossen-arm" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                <video class="demo" src="./media/nimble.mp4" poster="./media/nimble.jpg" muted loop playsinline preload="none" width="1920" height="1080"></video>
+                <span class="stage__tag">Autonomous policy</span>
+              </a>
+              <div class="project__body">
+                <div class="project__title">
+                  <h3><a href="https://github.com/washu-robotics-nimble/trossen-arm" target="_blank" rel="noopener noreferrer">Nimble Robot Arm</a></h3>
+                  <span class="meta">WashU Robotics &middot; Since 2025</span>
+                </div>
+                <p>
+                  As software lead on the Nimble team, I collected 800 teleop and autonomous episodes across four manipulation
+                  tasks and trained LeRobot diffusion policies, reaching 47% autonomous success moving a chess bishop. Also built
+                  SmolVLA fine-tuning, bare-hand MediaPipe teleop, and an IK whiteboard-writing pipeline (0.34&nbsp;mm tip error).
+                </p>
+                <div class="project__foot">
+                  <ul class="tags"><li>LeRobot</li><li>PyTorch</li><li>SmolVLA</li><li>MediaPipe</li></ul>
+                  <span class="links">
+                    <a href="https://github.com/washu-robotics-nimble/trossen-arm" target="_blank" rel="noopener noreferrer">Code</a>
+                  </span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="grid grid--three">
+            <article class="project card" data-reveal>
+              <a class="stage" href="https://anygraphfrontend2.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                <video class="demo" src="./media/anygraph.mp4" poster="./media/anygraph.jpg" muted loop playsinline preload="none" width="1920" height="1080"></video>
+              </a>
+              <div class="project__body">
+                <div class="project__title">
+                  <h3><a href="https://anygraphfrontend2.vercel.app/" target="_blank" rel="noopener noreferrer">AnyGraph</a></h3>
+                  <span class="meta">2025</span>
+                </div>
+                <p>Upload any dataset and get interactive graphs back, with Gemini doing the heavy lifting.</p>
+                <div class="project__foot">
+                  <ul class="tags"><li>Next.js</li><li>FastAPI</li><li>Gemini</li></ul>
+                  <span class="links"><a href="https://anygraphfrontend2.vercel.app/" target="_blank" rel="noopener noreferrer">Live</a></span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project card" data-reveal>
+              <a class="stage" href="https://urgency-frontend.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                <video class="demo" src="./media/urgencyflow.mp4" poster="./media/urgencyflow.jpg" muted loop playsinline preload="none" width="1920" height="1080"></video>
+              </a>
+              <div class="project__body">
+                <div class="project__title">
+                  <h3><a href="https://urgency-frontend.vercel.app/" target="_blank" rel="noopener noreferrer">UrgencyFlow</a></h3>
+                  <span class="meta">HackWashU 2024</span>
+                </div>
+                <p>An AI priority queue for the ER: enter vitals and symptoms, a model predicts the triage level, and the queue re-sorts.</p>
+                <div class="project__foot">
+                  <ul class="tags"><li>Python</li><li>ML</li><li>JavaScript</li></ul>
+                  <span class="links">
+                    <a href="https://urgency-frontend.vercel.app/" target="_blank" rel="noopener noreferrer">Live</a>
+                    <a href="https://github.com/NoahWolk1/urgency-flow-hackwashu-2024" target="_blank" rel="noopener noreferrer">Code</a>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project card" data-reveal>
+              <a class="stage" href="https://github.com/XDTerminated/chef" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                <video class="demo demo--phone" src="./media/kitchen.mp4" poster="./media/kitchen.jpg" muted loop playsinline preload="none" width="1920" height="1080"></video>
+              </a>
+              <div class="project__body">
+                <div class="project__title">
+                  <h3><a href="https://github.com/XDTerminated/chef" target="_blank" rel="noopener noreferrer">Heaven&rsquo;s Kitchen</a></h3>
+                  <span class="meta">Mobile &middot; 2025</span>
+                </div>
+                <p>A recipe-discovery app: search thousands of recipes, filter by cuisine, diet and prep time, and swap ingredients.</p>
+                <div class="project__foot">
+                  <ul class="tags"><li>React Native</li><li>Node.js</li><li>Postgres</li></ul>
+                  <span class="links"><a href="https://github.com/XDTerminated/chef" target="_blank" rel="noopener noreferrer">Code</a></span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="subhead" data-reveal>More projects</h3>
+          <ul class="list" data-reveal>
+            <li class="row">
+              <span class="row__year tnum">2026</span>
+              <span class="row__main"><a href="https://battlelabs.app/" target="_blank" rel="noopener noreferrer">Battle Labs</a><span>Online Smash-style fighter where friends build their own characters, with 60&nbsp;Hz server-authoritative netcode, an auto-balancer and RL agents.</span></span>
+              <span class="row__tags">Node &middot; Socket.IO</span>
+            </li>
+            <li class="row">
+              <span class="row__year tnum">2026</span>
+              <span class="row__main"><a href="https://github.com/NoahWolk1/Scrabble_AI" target="_blank" rel="noopener noreferrer">Scrabble AI</a><span>Expert Scrabble opponent that reads a real board through your phone camera.</span></span>
+              <span class="row__tags">React &middot; Gemini</span>
+            </li>
+            <li class="row">
+              <span class="row__year tnum">2026</span>
+              <span class="row__main"><a href="https://github.com/kevintang6142/WINterview" target="_blank" rel="noopener noreferrer">WINterview</a><span>Multiplayer behavioral-interview practice with live AI scoring and peer feedback.</span></span>
+              <span class="row__tags">React &middot; FastAPI</span>
+            </li>
+            <li class="row">
+              <span class="row__year tnum">2026</span>
+              <span class="row__main"><a href="https://github.com/tylerdinh/google-ai-hack-2026" target="_blank" rel="noopener noreferrer">Boardroom</a><span>Four AI personas research a stock, debate it, and vote on a verdict.</span></span>
+              <span class="row__tags">PydanticAI &middot; React</span>
+            </li>
+            <li class="row">
+              <span class="row__year tnum">2025</span>
+              <span class="row__main"><a href="https://github.com/chennethelius/impulse-purchase-extension" target="_blank" rel="noopener noreferrer">AIn&rsquo;t Buying It</a><span>HackWashU 2025. Chrome extension that makes you convince an AI you really need that purchase.</span></span>
+              <span class="row__tags">Chrome &middot; LLMs</span>
+            </li>
+            <li class="row">
+              <span class="row__year tnum">2024</span>
+              <span class="row__main"><a href="https://www.roblox.com/games/17663688815/Escape-Running-Moai-Head" target="_blank" rel="noopener noreferrer">Escape Running Moai Head</a><span>Roblox game I led a small team to build in Lua, played by 8,000+ users.</span></span>
+              <span class="row__tags">Roblox &middot; Lua</span>
+            </li>
+          </ul>
         </div>
       </section>
 
-      <section class="panel about-panel" aria-labelledby="about-title">
-        <h2 id="about-title">About me</h2>
-        <p class="about-copy">
-          I&apos;m a full stack engineer who loves making things. I like
-          exploring new tools and implementing them into my projects. In my
-          free time I enjoy running with friends, and learning new things.
-        </p>
-        <img class="about-photo" src="./Me.jpg" alt="Photo of Noah" />
+      <!-- EXPERIENCE -->
+      <section id="experience" class="section" aria-labelledby="xp-title">
+        <div class="wrap">
+          <header class="section__head" data-reveal>
+            <h2 id="xp-title">Experience</h2>
+          </header>
+
+          <ol class="timeline">
+            <li class="xp" data-reveal>
+              <span class="xp__date tnum">Summer 2026 to Now</span>
+              <div class="xp__body">
+                <div class="xp__title">
+                  <div>
+                    <h3>Sanz Lab &times; DTRC</h3>
+                    <p class="xp__role">Software Engineer Intern</p>
+                  </div>
+                  <span class="xp__logo xp__logo--text" aria-hidden="true">WU</span>
+                </div>
+                <p>Camera-trap AI for chimpanzee and forest-wildlife monitoring in the Republic of Congo. More in <a href="#research">Research</a>.</p>
+                <ul class="tags"><li>PyTorch</li><li>FastAPI</li><li>Postgres</li><li>SLURM</li></ul>
+              </div>
+            </li>
+            <li class="xp" data-reveal>
+              <span class="xp__date tnum">Jun to Aug 2025</span>
+              <div class="xp__body">
+                <div class="xp__title">
+                  <div>
+                    <h3>Narb</h3>
+                    <p class="xp__role">Software Engineer Intern</p>
+                  </div>
+                  <img class="xp__logo" src="./narb.jpeg" alt="" width="36" height="36" loading="lazy" />
+                </div>
+                <p>Built the frontend and backend of mobile apps on a 10-person team, including a habit tracker on the Maps API, and shipped a five-module Gemini LLM pipeline.</p>
+                <ul class="tags"><li>React Native</li><li>Convex</li><li>Clerk</li><li>Gemini API</li></ul>
+              </div>
+            </li>
+            <li class="xp" data-reveal>
+              <span class="xp__date tnum">Feb to Apr 2025</span>
+              <div class="xp__body">
+                <div class="xp__title">
+                  <div>
+                    <h3>Finz</h3>
+                    <p class="xp__role">Backend Developer</p>
+                  </div>
+                  <img class="xp__logo" src="./finz.jpeg" alt="" width="36" height="36" loading="lazy" />
+                </div>
+                <p>Built and served a credit-card fraud detection model, and used LLMs to sort Plaid transactions into categories to forecast business cash flow.</p>
+                <ul class="tags"><li>scikit-learn</li><li>Flask</li><li>Plaid</li><li>Gemini API</li></ul>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ACTIVITIES -->
+      <section id="activities" class="section" aria-labelledby="act-title">
+        <div class="wrap">
+          <header class="section__head" data-reveal>
+            <h2 id="act-title">Extracurriculars</h2>
+          </header>
+
+          <article class="club card" data-reveal>
+            <div class="club__text">
+              <div class="club__head">
+                <img class="club__logo" src="./media/aiclub_logo.png" alt="" width="52" height="52" loading="lazy" />
+                <div>
+                  <h3>WashU AI Club</h3>
+                  <p class="xp__role">President &amp; Co-founder &middot; Aug 2026 to Present</p>
+                </div>
+              </div>
+              <p>
+                We started WashU&rsquo;s AI club and got it approved by Student Union. The club teaches AI literacy to students of
+                every background and connects members with professor-supervised research projects. Our first workshops covered
+                an intro to ML with PyTorch for the HackWashU Fall Build Challenge and &ldquo;Idea to Prototype: Agentic Coding
+                with Claude,&rdquo; where everyone built and deployed a live chatroom together.
+              </p>
+              <a class="textlink" href="https://www.instagram.com/washuaiclub/" target="_blank" rel="noopener noreferrer">@washuaiclub</a>
+            </div>
+            <div class="club__photos">
+              <img src="./media/aiclub_2.jpg" alt="A speaker presenting to the WashU AI Club at its first workshop" width="720" height="720" loading="lazy" />
+              <img src="./media/aiclub_3.jpg" alt="Students talking at tables during a WashU AI Club workshop" width="720" height="720" loading="lazy" />
+              <img src="./media/aiclub_1.jpg" alt="A full room of students with laptops at a WashU AI Club workshop" width="720" height="720" loading="lazy" />
+            </div>
+          </article>
+
+          <ul class="list list--plain">
+            <li class="row" data-reveal>
+              <span class="row__year">Robotics</span>
+              <span class="row__main"><strong>Team Software Lead, WashU Robotics</strong><span>Leading software for the Nimble arm team. See the <a href="#projects">robot arm</a> above.</span></span>
+            </li>
+            <li class="row" data-reveal>
+              <span class="row__year">Outreach</span>
+              <span class="row__main"><strong>Coordinator, Campus Y Science Olympiad</strong><span>Build-event coordinator; wrote and hosted events like Robot Tour for hundreds of students.</span></span>
+            </li>
+            <li class="row" data-reveal>
+              <span class="row__year">Teaching</span>
+              <span class="row__main"><strong>Teaching Assistant, WashU</strong><span>Undergraduate teaching assistant.</span></span>
+            </li>
+            <li class="row" data-reveal>
+              <span class="row__year">Scouting</span>
+              <span class="row__main"><strong>Eagle Scout</strong><span>Senior Patrol Leader, Order of the Arrow.</span></span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="panel about" aria-labelledby="about-title">
+        <div class="wrap about__inner">
+          <div class="about__text" data-reveal>
+            <h2 id="about-title">About</h2>
+            <p>
+              I&rsquo;m a full-stack engineer studying Computer Science + Mathematics at Washington University in St. Louis. I
+              love taking an idea all the way from GPU job to pixel, exploring new tools and putting them straight into
+              projects. In my free time I enjoy running with friends and learning new things.
+            </p>
+            <div class="btns">
+              <a class="btn" href="https://github.com/NoahWolk1" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="btn" href="https://www.linkedin.com/in/noah-wolk-a49716323/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+          </div>
+          <img class="about__photo" src="./media/me.jpg" alt="Photo of Noah" width="800" height="1067" loading="lazy" decoding="async" />
+        </div>
       </section>
     </main>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <p>&copy; <span data-year>2026</span> Noah Wolk</p>
+        <p>
+          <a href="https://github.com/NoahWolk1" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/noah-wolk-a49716323/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </p>
+      </div>
+    </footer>
+
+    <!-- Menu / quick jump (also opens with ⌘K) -->
+    <dialog id="cmdk" class="cmdk" aria-label="Menu">
+      <div class="cmdk__box">
+        <input class="cmdk__input" type="text" placeholder="Jump to…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" />
+        <ul class="cmdk__list" id="cmdk-list" role="listbox"></ul>
+      </div>
+    </dialog>
+
+    <script src="./main.js" defer></script>
   </body>
 </html>

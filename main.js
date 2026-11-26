@@ -17,7 +17,7 @@
     const meta = $('meta[name="theme-color"]');
     if (meta) meta.content = t === "light" ? "#fafafa" : "#0b0b0c";
   }
-  const toggleTheme = () => setTheme((root.dataset.theme || "dark") === "dark" ? "light" : "dark");
+  const toggleTheme = () => setTheme((root.dataset.theme || "light") === "light" ? "dark" : "light");
   $$("[data-theme-toggle]").forEach((b) => b.addEventListener("click", toggleTheme));
 
   /* ── Nav: border once scrolled, highlight current section ─── */
